@@ -1,24 +1,28 @@
 # Lofi Girl — Stream Mute
 
-Расширение для настольного Vivaldi, которое переключает звук прямого эфира YouTube по глобальному хоткею. По умолчанию оно работает с каналом [Lofi Girl](https://www.youtube.com/@LofiGirl/). Другой канал можно указать в настройках.
+[Русский](README.ru.md)
 
-## Возможности
+A desktop Vivaldi extension that controls the sound of a YouTube live stream with a global keyboard shortcut. It defaults to [Lofi Girl](https://www.youtube.com/@LofiGirl/). You can select a different channel in the extension settings.
 
-- Кнопка на панели и переназначаемый хоткей управляют звуком плеера. Исходное сочетание — `Ctrl+Shift+9`.
-- Если открыто несколько подходящих эфиров, приоритет получает последняя активированная вкладка среди воспроизводящихся. Если эфир не найден, расширение открывает раздел `/streams` выбранного канала.
-- По желанию эфир можно автоматически поставить на паузу после 1–180 минут без звука. После автопаузы одно нажатие хоткея возвращает эфир к текущему моменту и включает звук.
-- Значок и подсказка показывают паузу и состояние звука. В активном Vivaldi результат команды можно показать всплывашкой на странице. Вне фокуса браузера используется системное уведомление Windows.
+## What it does
 
-## Установка
+- Toggle the stream's audio from the toolbar or with a configurable shortcut. The default shortcut is `Ctrl+Shift+9`.
+- If several matching streams are open, the extension selects the most recently active tab among the streams that are playing. If no live stream is found, it opens the selected channel's `/streams` page.
+- Optionally pause a muted stream after 1–180 minutes. After auto-pause, one press skips to the live edge, resumes playback, and unmutes the stream. Auto-pause is off by default.
+- See playback and audio status in the toolbar icon and tooltip. The extension can show feedback on the active page or send a Windows notification when Vivaldi is out of focus.
 
-1. Скачайте [подписанный CRX 1.4.1](dist/lofi-girl-stream-mute-1.4.1.crx).
-2. Откройте `vivaldi://extensions`, включите режим разработчика и перетащите CRX на страницу.
-3. Откройте параметры расширения через контекстное меню его кнопки. Горячая клавиша настраивается отдельно в `vivaldi://extensions/shortcuts`. Для вызова из другого приложения выберите область **«Глобально»**.
+## Install
 
-Для установки из исходников скачайте ZIP репозитория и распакуйте его. В `vivaldi://extensions` выберите **«Загрузить распакованное расширение»** и укажите папку `extension`, в которой находится `manifest.json`.
+1. Download the [signed CRX](dist/lofi-girl-stream-mute.crx).
+2. Open `vivaldi://extensions`, enable **Developer mode**, and drag the CRX onto the page.
+3. Open the extension's options from its toolbar context menu. To change the shortcut, open `vivaldi://extensions/shortcuts`. Select **Global** if you want to use it from another app.
 
-## Версия и ограничения
+To load from source, download and extract the repository ZIP. In `vivaldi://extensions`, click **Load unpacked** and select the `extension` folder containing `manifest.json`.
 
-Пакет 1.4.1 возвращает проверенное поведение 1.3.1 и устанавливается поверх 1.4.0 с тем же ID расширения. Автопауза выключена по умолчанию. Настройки хранятся локально. Дополнительная программа и периодический опрос YouTube не требуются.
+## Macro keyboards
 
-Определение эфира использует метаданные настольного плеера YouTube. Во время рекламы или загрузки эфир может временно не определиться. Глобальный хоткей зависит от назначения в Vivaldi и доступности сочетания в Windows. Системные уведомления учитывают разрешения и режим «Не беспокоить» Windows.
+If you use a macro keyboard or a programmable keypad, assign the same shortcut you configured in Vivaldi to one key. Configure it to send the full chord once per press. For digit shortcuts, use a number-row key such as `9`. The shortcut can then control the stream while you work in another app, as long as Vivaldi is running and the shortcut is global.
+
+## Notes
+
+Settings are stored locally. The extension uses the desktop YouTube player to identify the live stream, so identification can be delayed during loading or ads. System notifications follow Windows notification settings.
