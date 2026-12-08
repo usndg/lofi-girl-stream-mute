@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки Lofi Girl — Stream Mute</title>
+  <link rel="stylesheet" href="options.css">
+  <script defer src="channel.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Lofi Girl — Stream Mute</h1>
+    <form>
+      <label for="channel">URL канала YouTube</label>
+      <input id="channel" type="url" required spellcheck="false">
+      <p>Поддерживаются ссылки с @именем и адреса /channel/, /c/ и /user/. Для надёжного совпадения используйте @имя или ID канала.</p>
+      <button type="submit">Сохранить</button>
+      <button type="button" id="reset">Вернуть Lofi Girl</button>
+      <p id="status" role="status"></p>
+    </form>
+    <form id="toast-settings">
+      <h2>Всплывающее уведомление</h2>
+      <label class="inline"><input id="toast-enabled" type="checkbox"> Показывать уведомления при срабатывании команды</label>
+      <p>Если Vivaldi в фокусе, уведомление появится на странице. Вне фокуса показом управляет Windows. Угол и время ниже относятся к всплывашке на странице.</p>
+      <label for="toast-corner">Угол окна</label>
+      <select id="toast-corner">
+        <option value="top-right">Верхний правый</option>
+        <option value="top-left">Верхний левый</option>
+        <option value="bottom-right">Нижний правый</option>
+        <option value="bottom-left">Нижний левый</option>
+      </select>
+      <label for="toast-seconds">Время показа в секундах</label>
+      <input id="toast-seconds" type="number" min="1" max="60" step="1" required>
+      <button type="submit">Сохранить уведомление</button>
+      <p id="toast-status" role="status"></p>
+    </form>
+    <form id="auto-pause-settings">
+      <h2>Автопауза</h2>
+      <label class="inline"><input id="auto-pause-enabled" type="checkbox"> Ставить эфир на паузу после отключения звука</label>
+      <label for="auto-pause-minutes">Время без звука в минутах</label>
+      <input id="auto-pause-minutes" type="number" min="1" max="180" step="1" required>
+      <button type="submit">Сохранить автопаузу</button>
+      <p id="auto-pause-status" role="status"></p>
+    </form>
+    <section aria-labelledby="site-access">
+      <h2 id="site-access">Показ на других сайтах</h2>
+      <p>Если Vivaldi пропускает уведомление вне YouTube, разрешите показ на обычных сайтах. Браузер запросит доступ к HTTP- и HTTPS-страницам. Расширение использует его для показа уведомления при нажатии кнопки или хоткея.</p>
+      <button id="site-access-toggle" type="button" disabled>Разрешить показ на других сайтах</button>
+      <p id="site-access-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
+
