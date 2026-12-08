@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Lofi Girl � Stream Mute",
+  "version": "1.4.2",
+  "description": "Controls the sound of a live stream from your chosen YouTube channel.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_icon": "icons/idle-32.png",
+    "default_title": "Lofi Girl � Stream Mute"
+  },
+  "icons": {
+    "16": "icons/idle-16.png",
+    "32": "icons/idle-32.png",
+    "48": "icons/idle-48.png",
+    "128": "icons/idle-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-stream": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9"
+      },
+      "description": "Toggle live stream audio",
+      "global": true
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "observe.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

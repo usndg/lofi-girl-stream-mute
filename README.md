@@ -1,30 +1,25 @@
 # Lofi Girl — Stream Mute
 
-[Русский](README.ru.md)
+[Русский](README.ru.md) · [Latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest)
 
-A desktop Vivaldi extension that controls the sound of a YouTube live stream with a global keyboard shortcut. It defaults to [Lofi Girl](https://www.youtube.com/@LofiGirl/). You can select a different channel in the extension settings.
-
-## What it does
-
-- Toggle the stream's audio from the toolbar or with a configurable shortcut. The default shortcut is `Ctrl+Shift+9`.
-- If several matching streams are open, the extension selects the most recently active tab among the streams that are playing. If no live stream is found, it opens the selected channel's `/streams` page.
-- Optionally pause a muted stream after 1–180 minutes. After auto-pause, one press skips to the live edge, resumes playback, and unmutes the stream. Auto-pause is off by default.
-- See playback and audio status in the toolbar icon and tooltip. The extension can show feedback on the active page or send a Windows notification when Vivaldi is out of focus.
+Mute a YouTube live stream from the Vivaldi toolbar or with a global shortcut. The default channel is [Lofi Girl](https://www.youtube.com/@LofiGirl/). You can change it in the extension settings.
 
 ## Install
 
-1. Download the English or Russian CRX from the [latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest).
-2. Open `vivaldi://extensions`, enable **Developer mode**, and drag the CRX onto the page.
-3. Open the extension's options from its toolbar context menu. To change the shortcut, open `vivaldi://extensions/shortcuts`. Select **Global** if you want to use it from another app.
+| Browser | What to download | How to install |
+| --- | --- | --- |
+| Vivaldi | English or Russian CRX from the [latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest) | Open `vivaldi://extensions`, enable **Developer mode**, and drag the CRX onto the page. |
+| Chrome on Windows | English or Russian ZIP from the release | Extract the ZIP. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`. |
 
-**Chrome on Windows:** download an unpacked ZIP from the [latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest) and extract it. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`. The CRX is for Vivaldi.
+You can also download **Source code** from the release. Extract the archive and load `extension-en/` for English or `extension/` for Russian. Both folders contain a complete unpacked extension. The two language packages share an extension ID.
 
-To load from source, download and extract the repository ZIP. In `vivaldi://extensions`, click **Load unpacked** and select the `extension` folder containing `manifest.json`.
+## Use
 
-## Macro keyboards
+- Click the toolbar icon or press the shortcut to toggle the stream's audio. The suggested shortcut is `Ctrl+Shift+9`. Change it at `vivaldi://extensions/shortcuts` or `chrome://extensions/shortcuts`. Choose **Global** if you want to use it from another app.
+- If several matching streams are open, the extension picks the most recently active tab among the streams that are playing. If it finds no live stream, it opens the selected channel's `/streams` page.
+- Enable **Auto-pause** in the extension settings to pause a muted stream after 1–180 minutes. After auto-pause, one press resumes playback at the live edge and unmutes the player.
+- The toolbar icon shows the playback and audio state. The extension can display feedback on the active page or send a Windows notification when the browser is out of focus.
 
-If you use a macro keyboard or a programmable keypad, assign the same shortcut you configured in Vivaldi to one key. Configure it to send the full chord once per press. For digit shortcuts, use a number-row key such as `9`. The shortcut can then control the stream while you work in another app, as long as Vivaldi is running and the shortcut is global.
+**Macro keyboard tip:** assign the same shortcut to a programmable key and configure it to send the full chord once per press. For digit shortcuts, use a number-row key such as `9`.
 
-## Notes
-
-Settings are stored locally. The extension uses the desktop YouTube player to identify the live stream, so identification can be delayed during loading or ads. System notifications follow Windows notification settings.
+Settings are stored locally. YouTube ads and loading can delay stream detection. Chrome playback and global shortcuts have not been tested end to end.

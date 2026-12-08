@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Lofi Girl — Stream Mute",
-  "version": "1.4.1",
-  "description": "Управление звуком прямой трансляции выбранного канала YouTube.",
+  "name": "Lofi Girl � Stream Mute",
+  "version": "1.4.2",
+  "description": "���������� ������ ������ ���������� ���������� ������ YouTube.",
   "permissions": [
     "storage",
     "scripting",
@@ -19,7 +19,7 @@
   },
   "action": {
     "default_icon": "icons/idle-32.png",
-    "default_title": "Lofi Girl — Stream Mute"
+    "default_title": "Lofi Girl � Stream Mute"
   },
   "icons": {
     "16": "icons/idle-16.png",
@@ -36,7 +36,7 @@
       "suggested_key": {
         "default": "Ctrl+Shift+9"
       },
-      "description": "Переключить звук прямой трансляции",
+      "description": "����������� ���� ������ ����������",
       "global": true
     }
   },

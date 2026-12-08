@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lofi Girl � Stream Mute settings</title>
+  <link rel="stylesheet" href="options.css">
+  <script defer src="channel.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Lofi Girl � Stream Mute</h1>
+    <form>
+      <label for="channel">YouTube channel URL</label>
+      <input id="channel" type="url" required spellcheck="false">
+      <p>Use a YouTube @handle or a /channel/, /c/, or /user/ URL. A handle or channel ID works best.</p>
+      <button type="submit">Save</button>
+      <button type="button" id="reset">Restore Lofi Girl</button>
+      <p id="status" role="status"></p>
+    </form>
+    <form id="toast-settings">
+      <h2>Notifications</h2>
+      <label class="inline"><input id="toast-enabled" type="checkbox"> Show a notification when the command runs</label>
+      <p>When the browser is in focus, the notification appears on the page. Otherwise, Windows displays it. Corner and duration apply to the in-page notification.</p>
+      <label for="toast-corner">Window corner</label>
+      <select id="toast-corner">
+        <option value="top-right">Top right</option>
+        <option value="top-left">Top left</option>
+        <option value="bottom-right">Bottom right</option>
+        <option value="bottom-left">Bottom left</option>
+      </select>
+      <label for="toast-seconds">Display duration in seconds</label>
+      <input id="toast-seconds" type="number" min="1" max="60" step="1" required>
+      <button type="submit">Save notification settings</button>
+      <p id="toast-status" role="status"></p>
+    </form>
+    <form id="auto-pause-settings">
+      <h2>Auto-pause</h2>
+      <label class="inline"><input id="auto-pause-enabled" type="checkbox"> Pause the stream after it has been muted</label>
+      <label for="auto-pause-minutes">Muted time in minutes</label>
+      <input id="auto-pause-minutes" type="number" min="1" max="180" step="1" required>
+      <button type="submit">Save auto-pause settings</button>
+      <p id="auto-pause-status" role="status"></p>
+    </form>
+    <section aria-labelledby="site-access">
+      <h2 id="site-access">Notifications on other sites</h2>
+      <p>If notifications do not show outside YouTube, allow them on regular websites. The browser will ask for access to HTTP and HTTPS pages. The extension uses this access to display a notification when you click its button or use the shortcut.</p>
+      <button id="site-access-toggle" type="button" disabled>Allow notifications on other sites</button>
+      <p id="site-access-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
+
