@@ -13,9 +13,11 @@ A desktop Vivaldi extension that controls the sound of a YouTube live stream wit
 
 ## Install
 
-1. Download the [signed CRX](dist/lofi-girl-stream-mute.crx).
+1. Download the English or Russian CRX from the [latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest).
 2. Open `vivaldi://extensions`, enable **Developer mode**, and drag the CRX onto the page.
 3. Open the extension's options from its toolbar context menu. To change the shortcut, open `vivaldi://extensions/shortcuts`. Select **Global** if you want to use it from another app.
+
+**Chrome on Windows:** download an unpacked ZIP from the [latest release](https://github.com/usndg/lofi-girl-stream-mute/releases/latest) and extract it. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`. The CRX is for Vivaldi.
 
 To load from source, download and extract the repository ZIP. In `vivaldi://extensions`, click **Load unpacked** and select the `extension` folder containing `manifest.json`.
 
